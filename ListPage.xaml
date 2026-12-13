@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:PalaceanDragoste_Ariana_Lab7.Models"
+             x:Class="PalaceanDragoste_Ariana_Lab7.ListPage"
+             x:DataType="models:ShopList"
+             Title="Shopping List">
+    <VerticalStackLayout Margin="20" Spacing="10">
+        <Editor Placeholder="Enter the description of the shopping list"
+                Text="{Binding Description}"
+                MaxLength="250"
+                HeightRequest="100" />
+
+        <Label Text="Budget (lei)" FontSize="14" />
+        <Entry Placeholder="Enter budget"
+               Text="{Binding Budget}"
+               Keyboard="Numeric" />
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button Text="Save"
+                    Clicked="OnSaveButtonClicked" />
+            <Button Grid.Column="1"
+                    Text="Delete"
+                    Clicked="OnDeleteButtonClicked" />
+        </Grid>
+    </VerticalStackLayout>
+</ContentPage>

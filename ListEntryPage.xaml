@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:PalaceanDragoste_Ariana_Lab7.Models"
+             x:Class="PalaceanDragoste_Ariana_Lab7.ListEntryPage"
+             Title="My Shopping Lists">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Add Shopping List"
+                     Clicked="OnShopListAddedClicked" />
+    </ContentPage.ToolbarItems>
+
+    <VerticalStackLayout Margin="20" Spacing="10">
+        <SearchBar x:Name="searchBar"
+                   Placeholder="Search shopping lists..."
+                   TextChanged="OnSearchTextChanged" />
+
+        <CollectionView x:Name="collectionView"
+                        SelectionMode="Single"
+                        SelectionChanged="OnSelectionChanged">
+            <CollectionView.EmptyView>
+                <Label Text="No shopping lists yet."
+                       HorizontalOptions="Center" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:ShopList">
+                    <VerticalStackLayout Padding="0,8">
+                        <Label Text="{Binding Description}" FontSize="18" />
+                        <Label Text="{Binding Date, StringFormat='{0:dd.MM.yyyy HH:mm}'}"
+                               FontSize="13" TextColor="Gray" />
+                        <Label Text="{Binding Budget, StringFormat='{0:N2} lei'}"
+                               FontSize="13" TextColor="Gray" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>
